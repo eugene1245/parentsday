@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌷 어버이날</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+body{margin:0;font-family:'Nunito',sans-serif;background:linear-gradient(180deg,#ffe0ec,#ffd4d4,#fff0d9);color:#222;overflow-x:hidden;}
+section{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px;box-sizing:border-box;position:relative;}
+.card{background:rgba(255,255,255,.92);border-radius:28px;padding:28px;max-width:390px;width:100%;box-shadow:0 15px 35px rgba(0,0,0,.12);}
+.hero{font-size:2.4rem;font-weight:700;text-align:center;background:white;padding:26px;border-radius:24px;animation:float 3s ease-in-out infinite;}
+@keyframes float{50%{transform:translateY(-10px)}}
+.fade{opacity:0;transform:translateY(40px);transition:1s;}
+.fade.show{opacity:1;transform:translateY(0)}
+button{width:100%;padding:16px;border:none;border-radius:999px;background:linear-gradient(135deg,#fff,#fff5f8);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.heart{position:fixed;font-size:22px;animation:burst 3.2s ease-out forwards;pointer-events:none}
+@keyframes burst{to{transform:translateY(-260px) scale(1.4);opacity:0}}
+.plan-item{background:#fff7fa;padding:16px;border-radius:18px;margin:12px 0}
+#letter{display:none;margin-top:18px;line-height:1.8}
+</style>
+</head>
+<body>
+<section><div style='position:absolute;font-size:2rem;top:15%;left:12%;opacity:.35'>🌸</div><div style='position:absolute;font-size:2.5rem;bottom:18%;right:14%;opacity:.3'>💐</div><div class='hero fade'>🌷 어버이날 💗<div style='font-size:1rem;margin-top:18px;font-weight:400'>↓ 아래로 스크롤해 주세요 ↓</div></div></section>
+<section>
+<div class='card fade'>
+<button id='loveBtn' onclick='openLetter()'>💌 눌러주세요</button>
+<div id='letter'>
+<p>안녕하십니까, 첫째 딸 태희입니다.</p>
+<p>어버이날을 맞아 가볍게 웹사이트를 하나 만들었어요. 편지를 쓰기 시작하면 뜬구름 잡는 말만 하게 될까봐 편지보다는 이렇게 저렇게 수정도 하고 꾸미기도 하면서 제가 할 수 있는 것도 보여드리고 저를 조금 더 믿어주시면 하는 마음에 웹사이트로 보내드려요.</p>
+<p>평소에 표현이 부족하지만 항상 감사합니다. 답답하게 느껴지실 수도 있지만 제 나름대로 진지하게 고민도 하고 공부도 하고 있어요. 조금만 더 지켜봐주세요.</p>
+<p>항상 건강하시고 즐거운 하루하루 보내길 바라요. 맛있는 요리도 자주 해드릴게요~ 감사해요!</p>
+</div>
+</div>
+</section>
+<section>
+<div class='card fade'>
+<h2>📌 이번 달 계획</h2>
+<div class='plan-item'>1. 가능한 알바/단기 업무 분야 찾아보기</div>
+<div class='plan-item'>2. 취업 준비에 필요한 정보 조사하기</div>
+<div class='plan-item'>3. 꾸준히 이어갈 수 있는 운동 루틴 찾기</div>
+<div class='plan-item'>4. 매일 공부·탐색·조사 기록 남기기</div>
+<div class='plan-item'>5. 내가 할 수 있는 작업으로 첫 수익 만들기<br> (제작, 정리, 디자인 등)</div>
+</div>
+</section>
+<script>
+const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}));document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+function openLetter(){document.getElementById('letter').style.display='block';document.getElementById('loveBtn').innerHTML='사랑해요 💗';for(let i=0;i<24;i++){let h=document.createElement('div');h.className='heart';h.innerHTML=Math.random()>0.5?'💗':'💕';h.style.left=(20+Math.random()*60)+'vw';h.style.bottom='60px';h.style.animationDelay=(Math.random()*0.8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),3500)}}
+</script>
+</body>
+</html>
